@@ -1,228 +1,231 @@
-// ======================
-// Scene Setup
-// ======================
-const container = document.getElementById('canvas-container');
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js";
+
+const container = document.getElementById("scene-container");
+
+if (!container) {
+    throw new Error("Scene container not found!");
+}
+
+// SCENE
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x0f172a);
+scene.background = new THREE.Color(0x142238);
 
-// Camera
+// CAMERA
 const camera = new THREE.PerspectiveCamera(
-  60,
-  window.innerWidth / window.innerHeight,
-  0.1,
-  1000
+    45,
+    container.clientWidth / container.clientHeight,
+    0.1,
+    1000
 );
-camera.position.set(8, 6, 12);
+camera.position.set(7, 6, 9);
 
-// Renderer
+// RENDERER
 const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(window.devicePixelRatio);
-renderer.shadowMap.enabled = true;
+renderer.setSize(container.clientWidth, container.clientHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+container.innerHTML = "";
 container.appendChild(renderer.domElement);
 
-// Controls
-const controls = new THREE.OrbitControls(camera, renderer.domElement);
+// ORBIT CONTROLS
+const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
-controls.dampingFactor = 0.05;
-controls.minDistance = 5;
-controls.maxDistance = 30;
 
-// Lights
-const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
-scene.add(ambientLight);
+// LIGHTS
+scene.add(new THREE.AmbientLight(0xffffff, 1.5));
 
-const directionalLight = new THREE.DirectionalLight(0xffffff, 0.9);
-directionalLight.position.set(10, 15, 10);
-directionalLight.castShadow = true;
-scene.add(directionalLight);
+const light = new THREE.DirectionalLight(0xffffff, 2);
+light.position.set(5, 10, 7);
+scene.add(light);
 
-const pointLight = new THREE.PointLight(0x38bdf8, 0.5, 50);
-pointLight.position.set(0, 5, 0);
-scene.add(pointLight);
-
-// ======================
-// Materials
-// ======================
-const tankMaterial = new THREE.MeshStandardMaterial({
-  color: 0x64748b,
-  metalness: 0.7,
-  roughness: 0.3,
-  transparent: true,
-  opacity: 0.25,
-  side: THREE.DoubleSide
+// MATERIALS
+const steel = new THREE.MeshStandardMaterial({
+    color: 0x8295a8,
+    metalness: 0.7,
+    roughness: 0.35
 });
 
-const coreMaterial = new THREE.MeshStandardMaterial({
-  color: 0x1e293b,
-  metalness: 0.8,
-  roughness: 0.2
+const copper = new THREE.MeshStandardMaterial({
+    color: 0xd87932,
+    metalness: 0.65,
+    roughness: 0.3
 });
 
-const primaryWindingMaterial = new THREE.MeshStandardMaterial({
-  color: 0xf59e0b, // amber/copper
-  metalness: 0.6,
-  roughness: 0.3
-});
-
-const secondaryWindingMaterial = new THREE.MeshStandardMaterial({
-  color: 0x22c55e, // green
-  metalness: 0.6,
-  roughness: 0.3
-});
-
-const insulationMaterial = new THREE.MeshStandardMaterial({
-  color: 0xe2e8f0,
-  transparent: true,
-  opacity: 0.3
-});
-
-const pdMaterial = new THREE.MeshBasicMaterial({
-  color: 0xef4444,
-  transparent: true,
-  opacity: 0.9
-});
-
-// ======================
-// Create Transformer
-// ======================
-const transformerGroup = new THREE.Group();
-
-// Tank (transparent outer shell)
-const tankGeometry = new THREE.BoxGeometry(6, 8, 4);
-const tank = new THREE.Mesh(tankGeometry, tankMaterial);
-tank.position.y = 0;
-transformerGroup.add(tank);
-
-// Magnetic Core (E-I style simplified as rectangular core)
-const coreGeometry = new THREE.BoxGeometry(1.2, 5.5, 1.2);
-const core = new THREE.Mesh(coreGeometry, coreMaterial);
-core.position.set(0, 0, 0);
-transformerGroup.add(core);
-
-// Primary Winding (outer)
-function createWinding(radius, height, material, turns = 20) {
-  const group = new THREE.Group();
-  const tubeRadius = 0.08;
-  
-  for (let i = 0; i < turns; i++) {
-    const y = -height / 2 + (i / turns) * height;
-    const torus = new THREE.Mesh(
-      new THREE.TorusGeometry(radius, tubeRadius, 8, 32),
-      material
-    );
-    torus.rotation.x = Math.PI / 2;
-    torus.position.y = y;
-    group.add(torus);
-  }
-  return group;
-}
-
-const primaryWinding = createWinding(1.8, 4.5, primaryWindingMaterial, 18);
-transformerGroup.add(primaryWinding);
-
-// Secondary Winding (inner)
-const secondaryWinding = createWinding(1.3, 4.0, secondaryWindingMaterial, 22);
-transformerGroup.add(secondaryWinding);
-
-// Simple insulation barriers
-const barrierGeometry = new THREE.CylinderGeometry(1.55, 1.55, 4.2, 32, 1, true);
-const barrier = new THREE.Mesh(barrierGeometry, insulationMaterial);
-transformerGroup.add(barrier);
-
-scene.add(transformerGroup);
-
-// ======================
-// PD Source
-// ======================
-let pdSphere = null;
-
-const pdPositions = {
-  winding: new THREE.Vector3(1.55, 0.8, 0),
-  core: new THREE.Vector3(0.7, -1.2, 0.4),
-  tank: new THREE.Vector3(2.7, 1.5, 1.2),
-  insulation: new THREE.Vector3(1.55, -0.5, 0.3)
-};
-
-function createPDSource(position) {
-  if (pdSphere) {
-    scene.remove(pdSphere);
-  }
-
-  const geometry = new THREE.SphereGeometry(0.25, 32, 32);
-  pdSphere = new THREE.Mesh(geometry, pdMaterial);
-  pdSphere.position.copy(position);
-  scene.add(pdSphere);
-
-  // Add a glowing effect using a larger transparent sphere
-  const glowGeometry = new THREE.SphereGeometry(0.4, 32, 32);
-  const glowMaterial = new THREE.MeshBasicMaterial({
-    color: 0xef4444,
+const oil = new THREE.MeshStandardMaterial({
+    color: 0x1686c9,
     transparent: true,
-    opacity: 0.25
-  });
-  const glow = new THREE.Mesh(glowGeometry, glowMaterial);
-  pdSphere.add(glow);
+    opacity: 0.13,
+    side: THREE.DoubleSide
+});
+
+// TRANSFORMER CORE
+function makeBox(w, h, d, x, y, z, material) {
+    const mesh = new THREE.Mesh(
+        new THREE.BoxGeometry(w, h, d),
+        material
+    );
+
+    mesh.position.set(x, y, z);
+    scene.add(mesh);
+    return mesh;
 }
 
-// ======================
-// UI Interaction
-// ======================
-const pdSelect = document.getElementById('pdLocation');
-const showBtn = document.getElementById('showPD');
-const resetBtn = document.getElementById('reset');
-const status = document.getElementById('status');
+// Core legs
+makeBox(0.35, 4, 0.35, -1.5, 0, 0, steel);
+makeBox(0.35, 4, 0.35, 0, 0, 0, steel);
+makeBox(0.35, 4, 0.35, 1.5, 0, 0, steel);
 
-showBtn.addEventListener('click', () => {
-  const location = pdSelect.value;
-  createPDSource(pdPositions[location]);
-  
-  const labels = {
-    winding: "PD Source detected between Primary & Secondary windings",
-    core: "PD Source detected near magnetic core",
-    tank: "PD Source detected near tank wall",
-    insulation: "PD Source detected in insulation barrier"
-  };
-  
-  status.textContent = labels[location];
-  status.style.color = "#f87171";
+// Top and bottom core
+makeBox(3.35, 0.35, 0.35, 0, 2, 0, steel);
+makeBox(3.35, 0.35, 0.35, 0, -2, 0, steel);
+
+// COPPER WINDINGS
+function makeCoil(x, color) {
+    const geometry = new THREE.TorusGeometry(0.55, 0.13, 16, 80);
+    const material = new THREE.MeshStandardMaterial({
+        color: color,
+        metalness: 0.6,
+        roughness: 0.3
+    });
+
+    for (let i = 0; i < 5; i++) {
+        const coil = new THREE.Mesh(geometry, material);
+        coil.rotation.x = Math.PI / 2;
+        coil.position.set(x, -0.8 + i * 0.4, 0);
+        scene.add(coil);
+    }
+}
+
+makeCoil(-1.5, 0xe6a13d);
+makeCoil(0, 0xcd6c28);
+makeCoil(1.5, 0xe6a13d);
+
+// OIL TANK
+const tank = new THREE.Mesh(
+    new THREE.BoxGeometry(5.5, 5, 2.8),
+    oil
+);
+scene.add(tank);
+
+const edges = new THREE.EdgesGeometry(tank.geometry);
+const outline = new THREE.LineSegments(
+    edges,
+    new THREE.LineBasicMaterial({ color: 0x36a9ff })
+);
+scene.add(outline);
+
+// ACOUSTIC SENSORS
+const sensors = [];
+
+for (let i = 0; i < 4; i++) {
+    const sensor = new THREE.Mesh(
+        new THREE.SphereGeometry(0.13, 20, 20),
+        new THREE.MeshStandardMaterial({ color: 0x20e0a0 })
+    );
+
+    const angle = (i / 4) * Math.PI * 2;
+    sensor.position.set(
+        2.7 * Math.cos(angle),
+        1.5,
+        1.4 * Math.sin(angle)
+    );
+
+    scene.add(sensor);
+    sensors.push(sensor);
+}
+
+// PD SOURCE
+const pdSource = new THREE.Mesh(
+    new THREE.SphereGeometry(0.18, 32, 32),
+    new THREE.MeshStandardMaterial({
+        color: 0xff2020,
+        emissive: 0xaa0000
+    })
+);
+
+scene.add(pdSource);
+
+// POSITION CONTROL
+const xInput = document.getElementById("xPos");
+const yInput = document.getElementById("yPos");
+const zInput = document.getElementById("zPos");
+
+const xValue = document.getElementById("xValue");
+const yValue = document.getElementById("yValue");
+const zValue = document.getElementById("zValue");
+
+function updatePD() {
+    const x = Number(xInput.value);
+    const y = Number(yInput.value);
+    const z = Number(zInput.value);
+
+    pdSource.position.set(
+        x * 0.65,
+        y * 0.9,
+        z * 1.2
+    );
+
+    xValue.textContent = x.toFixed(1);
+    yValue.textContent = y.toFixed(1);
+    zValue.textContent = z.toFixed(1);
+}
+
+[xInput, yInput, zInput].forEach(input => {
+    input.addEventListener("input", updatePD);
 });
 
-resetBtn.addEventListener('click', () => {
-  if (pdSphere) {
-    scene.remove(pdSphere);
-    pdSphere = null;
-  }
-  camera.position.set(8, 6, 12);
-  controls.target.set(0, 0, 0);
-  status.textContent = 'Click "Show PD Source" to visualize the discharge location.';
-  status.style.color = "#4ade80";
+updatePD();
+
+// RANDOM PD LOCATION
+document.getElementById("randomBtn").addEventListener("click", () => {
+    xInput.value = (Math.random() * 6 - 3).toFixed(1);
+    yInput.value = (Math.random() * 4 - 2).toFixed(1);
+    zInput.value = (Math.random() * 3 - 1.5).toFixed(1);
+
+    updatePD();
+
+    document.getElementById("status").textContent =
+        "Random PD source location generated!";
 });
 
-// ======================
-// Animation Loop
-// ======================
+// PD DETECTION
+document.getElementById("detectBtn").addEventListener("click", () => {
+    const x = Number(xInput.value);
+    const y = Number(yInput.value);
+    const z = Number(zInput.value);
+
+    document.getElementById("status").textContent =
+        "PD source detected successfully!";
+
+    document.getElementById("coordinates").textContent =
+        `Estimated PD Coordinates: (${x.toFixed(1)}, ${y.toFixed(1)}, ${z.toFixed(1)})`;
+});
+
+// GRID
+const grid = new THREE.GridHelper(12, 12, 0x4682b4, 0x35465b);
+grid.position.y = -2.6;
+scene.add(grid);
+
+// ANIMATION
 function animate() {
-  requestAnimationFrame(animate);
-  
-  // Gentle rotation of the whole transformer for better viewing
-  // transformerGroup.rotation.y += 0.002;
-  
-  // Pulse the PD source if it exists
-  if (pdSphere) {
-    const scale = 1 + Math.sin(Date.now() * 0.008) * 0.15;
-    pdSphere.scale.set(scale, scale, scale);
-  }
-  
-  controls.update();
-  renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+
+    controls.update();
+
+    renderer.render(scene, camera);
 }
 
 animate();
 
-// Handle window resize
-window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
+// RESPONSIVE SCREEN
+window.addEventListener("resize", () => {
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(width, height);
 });
+
+console.log("3D PD Transformer Simulator Started!");
