@@ -1,4 +1,21 @@
-<!DOCTYPE html><html><head><title>Posttest</title><link rel="stylesheet" href="style.css"></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Posttest</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.qbox{background:#fff;border:1px solid #ddd;padding:15px;margin:15px 0;border-radius:6px}
+.qbox p{font-size:17px;font-weight:bold;margin-bottom:10px}
+.qbox label{display:block;font-size:16px;margin:6px 0;cursor:pointer}
+.qbox input{margin-right:8px}
+.ans{font-weight:bold;margin-top:8px}
+.expl{font-size:14px;color:#444;background:#f7f7f7;padding:8px;border-radius:4px;margin-top:5px;display:none}
+.btn2{background:#0a6eb5;color:#fff;padding:10px 20px;border:none;border-radius:4px;cursor:pointer;font-size:16px;margin-top:10px}
+#score{font-size:20px;font-weight:bold;color:#0a6eb5;margin-top:20px}
+</style>
+</head>
 <body>
 <header><div class="logo">🧪 <b>Virtual Labs</b> <span>An MoE Govt of India Initiative</span></div></header>
 <div class="orange-bar"></div>
@@ -11,14 +28,99 @@
 </nav>
 <main class="content">
 <h2>Partial Discharge Source Localisation</h2><hr>
-<h3>Posttest</h3>
-<p><b>Q1. TDOA ka full form kya hai?</b></p>
-<button onclick="alert('Correct!')">a) Time Difference of Arrival</button>
-<button onclick="alert('Wrong')">b) Time Delay of Amplitude</button>
-<p><b>Q2. PD source localisation se kya pata chalta hai?</b></p>
-<button onclick="alert('Correct! PD kahan ho raha hai')">a) PD ki location</button>
-<button onclick="alert('Wrong')">b) Transformer ka colour</button>
-<p><b>Q3. Agar sensor dur hai to arrival time?</b></p>
-<button onclick="alert('Correct!')">a) Zyada lagega</button>
-<button onclick="alert('Wrong')">b) Kam lagega</button>
+<h3>Posttest - 10 Questions (4 Options Each)</h3>
+<p>Select one option for each question, then click Submit. Explanation bhi milega.</p>
+
+<div class="qbox"><p>Q1. TDOA ka full form kya hai?</p>
+<label><input type="radio" name="q1" value="a"> a) Time Difference of Arrival</label>
+<label><input type="radio" name="q1" value="b"> b) Time Delay of Amplitude</label>
+<label><input type="radio" name="q1" value="c"> c) Total Discharge of Arc</label>
+<label><input type="radio" name="q1" value="d"> d) Transformer Detection of Audio</label>
+<div class="ans" id="a1"></div><div class="expl" id="e1">Explanation: TDOA = Time Difference of Arrival. Alag-alag sensors pe signal alag time pe pahuchta hai, us difference se location nikalte hai.</div></div>
+
+<div class="qbox"><p>Q2. PD source localisation se kya pata chalta hai?</p>
+<label><input type="radio" name="q2" value="a"> a) PD ki exact location (X, Y, Z)</label>
+<label><input type="radio" name="q2" value="b"> b) Transformer ka colour</label>
+<label><input type="radio" name="q2" value="c"> c) Transformer ka weight</label>
+<label><input type="radio" name="q2" value="d"> d) Oil ka colour</label>
+<div class="ans" id="a2"></div><div class="expl" id="e2">Explanation: Localisation ka matlab hai PD kahan ho raha hai, taaki wahi jagah repair ho sake.</div></div>
+
+<div class="qbox"><p>Q3. Agar sensor dur hai to arrival time?</p>
+<label><input type="radio" name="q3" value="a"> a) Zyada lagega</label>
+<label><input type="radio" name="q3" value="b"> b) Kam lagega</label>
+<label><input type="radio" name="q3" value="c"> c) Same rahega</label>
+<label><input type="radio" name="q3" value="d"> d) Zero ho jayega</label>
+<div class="ans" id="a3"></div><div class="expl" id="e3">Explanation: Distance = Speed x Time. Dur sensor tak wave ko pahuchne me zyada time lagega.</div></div>
+
+<div class="qbox"><p>Q4. 3D localisation ke liye minimum kitne sensors chahiye?</p>
+<label><input type="radio" name="q4" value="a"> a) 1</label>
+<label><input type="radio" name="q4" value="b"> b) 2</label>
+<label><input type="radio" name="q4" value="c"> c) 3</label>
+<label><input type="radio" name="q4" value="d"> d) 4 or more</label>
+<div class="ans" id="a4"></div><div class="expl" id="e4">Explanation: 3D me X, Y, Z teen unknown hai, isliye 4 sensors se accurate localisation hoti hai.</div></div>
+
+<div class="qbox"><p>Q5. Transformer oil me acoustic wave ki speed kitni hai?</p>
+<label><input type="radio" name="q5" value="a"> a) 340 m/s</label>
+<label><input type="radio" name="q5" value="b"> b) 1400 m/s</label>
+<label><input type="radio" name="q5" value="c"> c) 3000 m/s</label>
+<label><input type="radio" name="q5" value="d"> d) 150 m/s</label>
+<div class="ans" id="a5"></div><div class="expl" id="e5">Explanation: Oil me sound ki speed hawa (340 m/s) se bahut zyada, lagbhag 1400 m/s hoti hai.</div></div>
+
+<div class="qbox"><p>Q6. PD detection ke liye kaunsa sensor use hota hai?</p>
+<label><input type="radio" name="q6" value="a"> a) Temperature sensor</label>
+<label><input type="radio" name="q6" value="b"> b) Acoustic / Piezoelectric sensor</label>
+<label><input type="radio" name="q6" value="c"> c) Light sensor</label>
+<label><input type="radio" name="q6" value="d"> d) Pressure sensor only</label>
+<div class="ans" id="a6"></div><div class="expl" id="e6">Explanation: PD se sound wave nikalti hai, isliye acoustic / piezoelectric sensor tank ki bahar lagate hai.</div></div>
+
+<div class="qbox"><p>Q7. PD localisation me hyperbola / hyperboloid kyun banta hai?</p>
+<label><input type="radio" name="q7" value="a"> a) Colour ke liye</label>
+<label><input type="radio" name="q7" value="b"> b) Time difference constant hone wali jagah ka locus hai</label>
+<label><input type="radio" name="q7" value="c"> c) Winding ke shape se</label>
+<label><input type="radio" name="q7" value="d"> d) Oil ke flow se</label>
+<div class="ans" id="a7"></div><div class="expl" id="e7">Explanation: Do sensors ke beech time difference constant ho to wo points hyperbola banate hai. 3-4 hyperbola ka intersection hi PD location hai.</div></div>
+
+<div class="qbox"><p>Q8. PD ko time pe na roka to kya hoga?</p>
+<label><input type="radio" name="q8" value="a"> a) Insulation fail hogi, transformer blast / fail ho sakta hai</label>
+<label><input type="radio" name="q8" value="b"> b) Transformer zyada chalega</label>
+<label><input type="radio" name="q8" value="c"> c) Kuch nahi hoga</label>
+<label><input type="radio" name="q8" value="d"> d) Bill kam aayega</label>
+<div class="ans" id="a8"></div><div class="expl" id="e8">Explanation: PD dheere-dheere insulation ko khata hai, baad me bada breakdown / failure ho jata hai.</div></div>
+
+<div class="qbox"><p>Q9. Simulation me Red sphere kya dikhata hai?</p>
+<label><input type="radio" name="q9" value="a"> a) PD Source</label>
+<label><input type="radio" name="q9" value="b"> b) Winding</label>
+<label><input type="radio" name="q9" value="c"> c) Sensor</label>
+<label><input type="radio" name="q9" value="d"> d) Oil</label>
+<div class="ans" id="a9"></div><div class="expl" id="e9">Explanation: Simulation me Red = PD Source, Yellow = Winding, Green = Sensor, Blue = Oil.</div></div>
+
+<div class="qbox"><p>Q10. Distance calculate karne ka formula?</p>
+<label><input type="radio" name="q10" value="a"> a) Distance = Speed / Time</label>
+<label><input type="radio" name="q10" value="b"> b) Distance = Speed x Time Difference</label>
+<label><input type="radio" name="q10" value="c"> c) Distance = Time - Speed</label>
+<label><input type="radio" name="q10" value="d"> d) Distance = Speed + Time</label>
+<div class="ans" id="a10"></div><div class="expl" id="e10">Explanation: Wave ki speed pata hai (1400 m/s) aur time difference pata hai, to Distance = Speed x Time Difference se location nikalte hai.</div></div>
+
+<button class="btn2" onclick="checkQuiz()">Submit Posttest</button>
+<p id="score"></p>
+
+<script>
+function checkQuiz(){
+ let correct={q1:'a',q2:'a',q3:'a',q4:'d',q5:'b',q6:'b',q7:'b',q8:'a',q9:'a',q10:'b'};
+ let score=0;
+ for(let i=1;i<=10;i++){
+  let sel=document.querySelector('input[name="q'+i+'"]:checked');
+  let el=document.getElementById('a'+i);
+  let ex=document.getElementById('e'+i);
+  ex.style.display='block';
+  if(!sel){el.innerHTML='⚠️ Select an option';el.style.color='orange';continue;}
+  if(sel.value===correct['q'+i]){score++;el.innerHTML='✅ Correct';el.style.color='green';}
+  else{el.innerHTML='❌ Wrong - Correct answer is '+correct['q'+i].toUpperCase();el.style.color='red';}
+ }
+ document.getElementById('score').innerHTML='Your Score: '+score+' / 10';
+ if(score>=7) document.getElementById('score').innerHTML+=' 🎉 Excellent! Experiment complete.';
+ else document.getElementById('score').innerHTML+=' 📖 Theory + Simulation phir se dekho.';
+ window.scrollTo(0,document.body.scrollHeight);
+}
+</script>
 </main></div></body></html>
