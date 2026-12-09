@@ -7,119 +7,118 @@
 <link rel="stylesheet" href="style.css">
 <style>
 .qbox{background:#fff;border:1px solid #ddd;padding:15px;margin:15px 0;border-radius:6px}
-.qbox p{font-size:17px;font-weight:bold;margin-bottom:10px}
+.qbox p{font-size:17px;font-weight:bold}
 .qbox label{display:block;font-size:16px;margin:6px 0;cursor:pointer}
 .qbox input{margin-right:8px}
-.ans{font-weight:bold;margin-top:8px}
-.btn2{background:#0a6eb5;color:#fff;padding:10px 20px;border:none;border-radius:4px;cursor:pointer;font-size:16px;margin-top:10px}
-#score{font-size:20px;font-weight:bold;color:#0a6eb5;margin-top:20px}
+.ans{font-weight:bold;margin-top:8px;font-size:16px}
+.expl{font-size:14px;color:#333;background:#f2f8ff;padding:8px;border-radius:4px;margin-top:5px;display:none}
+#liveScore{font-size:19px;font-weight:bold;color:#0a6eb5;position:sticky;top:0;background:#fff;padding:10px;border-bottom:2px solid #0a6eb5}
 </style>
 </head>
 <body>
-
 <header><div class="logo">🧪 <b>Virtual Labs</b> <span>An MoE Govt of India Initiative</span></div></header>
 <div class="orange-bar"></div>
 <div class="breadcrumb">Electrical Engineering > High Voltage Lab > Experiments</div>
-
 <div class="container">
 <nav class="sidebar">
-<a href="index.html">Aim</a>
-<a href="theory.html">Theory</a>
-<a class="active" href="pretest.html">Pretest</a>
-<a href="procedure.html">Procedure</a>
-<a href="simulation.html">Simulation</a>
-<a href="posttest.html">Posttest</a>
-<a href="references.html">References</a>
-<a href="feedback.html">Feedback</a>
+<a href="index.html">Aim</a><a href="theory.html">Theory</a><a class="active" href="pretest.html">Pretest</a>
+<a href="procedure.html">Procedure</a><a href="simulation.html">Simulation</a>
+<a href="posttest.html">Posttest</a><a href="references.html">References</a><a href="feedback.html">Feedback</a>
 </nav>
-
 <main class="content">
 <h2>Partial Discharge Source Localisation</h2><hr>
 <h3>Pretest - 10 Questions</h3>
-<p>Select one correct option for each question, then click Submit.</p>
+<p>Option pe click karte hi usi question ka answer + explanation aa jayega. Submit ki zaroorat nahi.</p>
+<div id="liveScore">Score: 0 / 10 | Attempted: 0 / 10</div>
 
 <div class="qbox"><p>Q1. Partial Discharge (PD) kya hai?</p>
-<label><input type="radio" name="q1" value="a"> a) Insulation me chhota sa localised breakdown</label>
-<label><input type="radio" name="q1" value="b"> b) Transformer ka full short circuit</label>
-<label><input type="radio" name="q1" value="c"> c) Transformer ka oil change</label>
-<div class="ans" id="a1"></div></div>
+<label><input type="radio" name="q1" onclick="checkOne(1,'a','a')"> a) Insulation me chhota sa localised breakdown</label>
+<label><input type="radio" name="q1" onclick="checkOne(1,'a','b')"> b) Transformer ka full short circuit</label>
+<label><input type="radio" name="q1" onclick="checkOne(1,'a','c')"> c) Transformer ka oil change</label>
+<label><input type="radio" name="q1" onclick="checkOne(1,'a','d')"> d) Fan ka kharab hona</label>
+<div class="ans" id="a1"></div><div class="expl" id="e1">Explanation: PD poora breakdown nahi hota, sirf insulation ke ek chhote hisse me hota hai, jaise void ya crack me.</div></div>
 
 <div class="qbox"><p>Q2. Transformer oil me acoustic wave ki speed kitni hai?</p>
-<label><input type="radio" name="q2" value="a"> a) 1400 m/s</label>
-<label><input type="radio" name="q2" value="b"> b) 340 m/s</label>
-<label><input type="radio" name="q2" value="c"> c) 3000 m/s</label>
-<div class="ans" id="a2"></div></div>
+<label><input type="radio" name="q2" onclick="checkOne(2,'a','a')"> a) 1400 m/s</label>
+<label><input type="radio" name="q2" onclick="checkOne(2,'a','b')"> b) 340 m/s</label>
+<label><input type="radio" name="q2" onclick="checkOne(2,'a','c')"> c) 3000 m/s</label>
+<label><input type="radio" name="q2" onclick="checkOne(2,'a','d')"> d) 150 m/s</label>
+<div class="ans" id="a2"></div><div class="expl" id="e2">Explanation: Hawa me 340 m/s hai, lekin oil me sound bahut tez, lagbhag 1400 m/s.</div></div>
 
 <div class="qbox"><p>Q3. TDOA ka full form kya hai?</p>
-<label><input type="radio" name="q3" value="a"> a) Time Difference of Arrival</label>
-<label><input type="radio" name="q3" value="b"> b) Time Delay of Amplitude</label>
-<label><input type="radio" name="q3" value="c"> c) Total Discharge of Arc</label>
-<div class="ans" id="a3"></div></div>
+<label><input type="radio" name="q3" onclick="checkOne(3,'a','a')"> a) Time Difference of Arrival</label>
+<label><input type="radio" name="q3" onclick="checkOne(3,'a','b')"> b) Time Delay of Amplitude</label>
+<label><input type="radio" name="q3" onclick="checkOne(3,'a','c')"> c) Total Discharge of Arc</label>
+<label><input type="radio" name="q3" onclick="checkOne(3,'a','d')"> d) Transformer Detection of Audio</label>
+<div class="ans" id="a3"></div><div class="expl" id="e3">Explanation: Alag sensors pe signal alag time pe pahuchta hai, us difference ko TDOA kehte hai.</div></div>
 
 <div class="qbox"><p>Q4. 3D localisation ke liye minimum kitne sensors chahiye?</p>
-<label><input type="radio" name="q4" value="a"> a) 2</label>
-<label><input type="radio" name="q4" value="b"> b) 3</label>
-<label><input type="radio" name="q4" value="c"> c) 4 or more</label>
-<div class="ans" id="a4"></div></div>
+<label><input type="radio" name="q4" onclick="checkOne(4,'d','a')"> a) 1</label>
+<label><input type="radio" name="q4" onclick="checkOne(4,'d','b')"> b) 2</label>
+<label><input type="radio" name="q4" onclick="checkOne(4,'d','c')"> c) 3</label>
+<label><input type="radio" name="q4" onclick="checkOne(4,'d','d')"> d) 4 or more</label>
+<div class="ans" id="a4"></div><div class="expl" id="e4">Explanation: 3D me X, Y, Z teen unknown hai, isliye accurate result ke liye 4 sensors chahiye.</div></div>
 
-<div class="qbox"><p>Q5. PD se kaunsi wave nikalti hai jo sensor detect karta hai?</p>
-<label><input type="radio" name="q5" value="a"> a) Acoustic / Sound wave</label>
-<label><input type="radio" name="q5" value="b"> b) Light wave</label>
-<label><input type="radio" name="q5" value="c"> c) Radio wave only</label>
-<div class="ans" id="a5"></div></div>
+<div class="qbox"><p>Q5. PD se kaunsi wave nikalti hai?</p>
+<label><input type="radio" name="q5" onclick="checkOne(5,'a','a')"> a) Acoustic / Sound wave</label>
+<label><input type="radio" name="q5" onclick="checkOne(5,'a','b')"> b) Light wave</label>
+<label><input type="radio" name="q5" onclick="checkOne(5,'a','c')"> c) Radio wave only</label>
+<label><input type="radio" name="q5" onclick="checkOne(5,'a','d')"> d) Heat wave only</label>
+<div class="ans" id="a5"></div><div class="expl" id="e5">Explanation: PD se chhoti si sound wave nikalti hai, jise acoustic sensor pakadta hai.</div></div>
 
-<div class="qbox"><p>Q6. Agar sensor PD source se dur hai, to arrival time?</p>
-<label><input type="radio" name="q6" value="a"> a) Zyada lagega</label>
-<label><input type="radio" name="q6" value="b"> b) Kam lagega</label>
-<label><input type="radio" name="q6" value="c"> c) Same rahega</label>
-<div class="ans" id="a6"></div></div>
+<div class="qbox"><p>Q6. Agar sensor PD se dur hai, to arrival time?</p>
+<label><input type="radio" name="q6" onclick="checkOne(6,'a','a')"> a) Zyada lagega</label>
+<label><input type="radio" name="q6" onclick="checkOne(6,'a','b')"> b) Kam lagega</label>
+<label><input type="radio" name="q6" onclick="checkOne(6,'a','c')"> c) Same rahega</label>
+<label><input type="radio" name="q6" onclick="checkOne(6,'a','d')"> d) Zero ho jayega</label>
+<div class="ans" id="a6"></div><div class="expl" id="e6">Explanation: Distance = Speed x Time. Dur sensor tak wave ko zyada time lagega.</div></div>
 
 <div class="qbox"><p>Q7. PD mainly kis wajah se hota hai?</p>
-<label><input type="radio" name="q7" value="a"> a) Insulation me void / crack / impurity</label>
-<label><input type="radio" name="q7" value="b"> b) Transformer ka colour kharab hona</label>
-<label><input type="radio" name="q7" value="c"> c) Fan ka na chalna</label>
-<div class="ans" id="a7"></div></div>
+<label><input type="radio" name="q7" onclick="checkOne(7,'a','a')"> a) Insulation me void / crack / impurity</label>
+<label><input type="radio" name="q7" onclick="checkOne(7,'a','b')"> b) Transformer ka colour kharab hona</label>
+<label><input type="radio" name="q7" onclick="checkOne(7,'a','c')"> c) Fan ka na chalna</label>
+<label><input type="radio" name="q7" onclick="checkOne(7,'a','d')"> d) Oil ka colour</label>
+<div class="ans" id="a7"></div><div class="expl" id="e7">Explanation: Insulation me hawa ka bubble (void) ya crack hone se wahan electric field zyada ho jata hai aur PD hota hai.</div></div>
 
 <div class="qbox"><p>Q8. PD localisation ka main fayda kya hai?</p>
-<label><input type="radio" name="q8" value="a"> a) Fault ki exact location pata chalti hai</label>
-<label><input type="radio" name="q8" value="b"> b) Transformer ka weight kam hota hai</label>
-<label><input type="radio" name="q8" value="c"> c) Bill kam aata hai</label>
-<div class="ans" id="a8"></div></div>
+<label><input type="radio" name="q8" onclick="checkOne(8,'a','a')"> a) Fault ki exact location pata chalti hai</label>
+<label><input type="radio" name="q8" onclick="checkOne(8,'a','b')"> b) Transformer ka weight kam hota hai</label>
+<label><input type="radio" name="q8" onclick="checkOne(8,'a','c')"> c) Bill kam aata hai</label>
+<label><input type="radio" name="q8" onclick="checkOne(8,'a','d')"> d) Fan tez chalta hai</label>
+<div class="ans" id="a8"></div><div class="expl" id="e8">Explanation: Location pata chal jaye to sirf wahi jagah repair hoti hai, poora transformer kholna nahi padta.</div></div>
 
 <div class="qbox"><p>Q9. Distance calculate karne ka formula kya hai?</p>
-<label><input type="radio" name="q9" value="a"> a) Distance = Speed x Time</label>
-<label><input type="radio" name="q9" value="b"> b) Distance = Speed / Time</label>
-<label><input type="radio" name="q9" value="c"> c) Distance = Time - Speed</label>
-<div class="ans" id="a9"></div></div>
+<label><input type="radio" name="q9" onclick="checkOne(9,'a','a')"> a) Distance = Speed x Time</label>
+<label><input type="radio" name="q9" onclick="checkOne(9,'a','b')"> b) Distance = Speed / Time</label>
+<label><input type="radio" name="q9" onclick="checkOne(9,'a','c')"> c) Distance = Time - Speed</label>
+<label><input type="radio" name="q9" onclick="checkOne(9,'a','d')"> d) Distance = Speed + Time</label>
+<div class="ans" id="a9"></div><div class="expl" id="e9">Explanation: Speed pata hai (1400 m/s) aur time pata hai, to Distance = Speed x Time se distance nikalte hai.</div></div>
 
 <div class="qbox"><p>Q10. PD ko ignore karne se kya hoga?</p>
-<label><input type="radio" name="q10" value="a"> a) Insulation aur kharab hogi, transformer fail ho sakta hai</label>
-<label><input type="radio" name="q10" value="b"> b) Kuch nahi hoga</label>
-<label><input type="radio" name="q10" value="c"> c) Transformer zyada chalega</label>
-<div class="ans" id="a10"></div></div>
-
-<button class="btn2" onclick="checkQuiz()">Submit Pretest</button>
-<p id="score"></p>
+<label><input type="radio" name="q10" onclick="checkOne(10,'a','a')"> a) Insulation aur kharab hogi, transformer fail ho sakta hai</label>
+<label><input type="radio" name="q10" onclick="checkOne(10,'a','b')"> b) Kuch nahi hoga</label>
+<label><input type="radio" name="q10" onclick="checkOne(10,'a','c')"> c) Transformer zyada chalega</label>
+<label><input type="radio" name="q10" onclick="checkOne(10,'a','d')"> d) Oil saaf ho jayega</label>
+<div class="ans" id="a10"></div><div class="expl" id="e10">Explanation: PD dheere-dheere insulation ko khata hai, baad me bada breakdown ho jata hai.</div></div>
 
 <script>
-function checkQuiz(){
- let correct={q1:'a',q2:'a',q3:'a',q4:'c',q5:'a',q6:'a',q7:'a',q8:'a',q9:'a',q10:'a'};
- let score=0;
- for(let i=1;i<=10;i++){
-   let sel=document.querySelector('input[name="q'+i+'"]:checked');
-   let el=document.getElementById('a'+i);
-   if(!sel){el.innerHTML='⚠️ Please select an option';el.style.color='orange';continue;}
-   if(sel.value===correct['q'+i]){score++;el.innerHTML='✅ Correct';el.style.color='green';}
-   else{el.innerHTML='❌ Wrong';el.style.color='red';}
+let answered={}; let score=0;
+function checkOne(q, correct, selected){
+ let ansEl=document.getElementById('a'+q);
+ let explEl=document.getElementById('e'+q);
+ // agar pehle galat diya tha aur ab sahi diya, to score update karo
+ let wasCorrect = answered[q]===true;
+ if(selected===correct){
+   ansEl.innerHTML='✅ Correct'; ansEl.style.color='green';
+   if(!wasCorrect){ score++; answered[q]=true; }
+ } else {
+   ansEl.innerHTML='❌ Wrong - Correct answer is '+correct.toUpperCase(); ansEl.style.color='red';
+   if(wasCorrect){ score--; }
+   answered[q]=false;
  }
- document.getElementById('score').innerHTML='Your Score: '+score+' / 10';
- if(score>=7) document.getElementById('score').innerHTML+=' 🎉 Great! Ab Simulation karo.';
- else document.getElementById('score').innerHTML+=' 📖 Theory phir se padho.';
- window.scrollTo(0,document.body.scrollHeight);
+ explEl.style.display='block';
+ let attempted=Object.keys(answered).length;
+ document.getElementById('liveScore').innerHTML='Score: '+score+' / 10 | Attempted: '+attempted+' / 10';
 }
 </script>
-
-</main>
-</div>
-</body>
-</html>
+</main></div></body></html>
