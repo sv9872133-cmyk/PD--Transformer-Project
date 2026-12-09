@@ -1,3 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D PD Transformer Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+    }
+    #ui {
+      width: 320px;
+      background: rgba(15, 23, 42, 0.92);
+      padding: 20px;
+      overflow-y: auto;
+      border-right: 1px solid #334155;
+      z-index: 10;
+    }
+    #ui h1 {
+      font-size: 1.25rem;
+      color: #38bdf8;
+      margin-bottom: 8px;
+    }
+    #ui p {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin-bottom: 16px;
+    }
+    .control-group {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+      color: #cbd5e1;
+    }
+    input[type="range"] {
+      width: 100%;
+      margin-bottom: 4px;
+    }
+    .value {
+      font-size: 0.85rem;
+      color: #4ade80;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 6px;
+      background: #0ea5e9;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #0284c7;
+    }
+    #randomBtn {
+      background: #8b5cf6;
+    }
+    #randomBtn:hover {
+      background: #7c3aed;
+    }
+    #detectBtn {
+      background: #ef4444;
+    }
+    #detectBtn:hover {
+      background: #dc2626;
+    }
+    #status {
+      margin-top: 16px;
+      padding: 10px;
+      background: #1e293b;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #4ade80;
+    }
+    #coordinates {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: #fbbf24;
+    }
+    #scene-container {
+      flex: 1;
+      height: 100vh;
+    }
+  </style>
+</head>
+<body>
+  <div id="ui">
+    <h1>3D PD Transformer Simulator</h1>
+    <p>Partial Discharge Source Localization</p>
+
+    <div class="control-group">
+      <label>X Position: <span id="xValue" class="value">0.0</span></label>
+      <input type="range" id="xPos" min="-3" max="3" step="0.1" value="0" />
+    </div>
+
+    <div class="control-group">
+      <label>Y Position: <span id="yValue" class="value">0.0</span></label>
+      <input type="range" id="yPos" min="-2" max="2" step="0.1" value="0" />
+    </div>
+
+    <div class="control-group">
+      <label>Z Position: <span id="zValue" class="value">0.0</span></label>
+      <input type="range" id="zPos" min="-1.5" max="1.5" step="0.1" value="0" />
+    </div>
+
+    <button id="randomBtn">Random PD Location</button>
+    <button id="detectBtn">Detect PD Source</button>
+
+    <div id="status">Move the sliders or click Random to place PD source</div>
+    <div id="coordinates"></div>
+  </div>
+
+  <div id="scene-container"></div>
+
+  <!-- Your existing JavaScript (ES Module version) -->
+  <script type="module">
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js";
 
@@ -64,7 +197,6 @@ function makeBox(w, h, d, x, y, z, material) {
         new THREE.BoxGeometry(w, h, d),
         material
     );
-
     mesh.position.set(x, y, z);
     scene.add(mesh);
     return mesh;
@@ -107,29 +239,27 @@ const tank = new THREE.Mesh(
 );
 scene.add(tank);
 
-const edges = new THREE.EdgesGeometry(tank.geometry);
+// Tank outline
+const edges = new THREE.EdgesGeometry(new THREE.BoxGeometry(5.5, 5, 2.8));
 const outline = new THREE.LineSegments(
     edges,
-    new THREE.LineBasicMaterial({ color: 0x36a9ff })
+    new THREE.LineBasicMaterial({ color: 0x3a6ea5 })
 );
 scene.add(outline);
 
 // ACOUSTIC SENSORS
 const sensors = [];
-
 for (let i = 0; i < 4; i++) {
+    const angle = (i / 4) * Math.PI * 2;
     const sensor = new THREE.Mesh(
         new THREE.SphereGeometry(0.13, 20, 20),
-        new THREE.MeshStandardMaterial({ color: 0x20e0a0 })
+        new THREE.MeshStandardMaterial({ color: 0x22c55e })
     );
-
-    const angle = (i / 4) * Math.PI * 2;
     sensor.position.set(
         2.7 * Math.cos(angle),
         1.5,
         1.4 * Math.sin(angle)
     );
-
     scene.add(sensor);
     sensors.push(sensor);
 }
@@ -142,7 +272,6 @@ const pdSource = new THREE.Mesh(
         emissive: 0xaa0000
     })
 );
-
 scene.add(pdSource);
 
 // POSITION CONTROL
@@ -209,12 +338,9 @@ scene.add(grid);
 // ANIMATION
 function animate() {
     requestAnimationFrame(animate);
-
     controls.update();
-
     renderer.render(scene, camera);
 }
-
 animate();
 
 // RESPONSIVE SCREEN
@@ -224,8 +350,10 @@ window.addEventListener("resize", () => {
 
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-
     renderer.setSize(width, height);
 });
 
 console.log("3D PD Transformer Simulator Started!");
+  </script>
+</body>
+</html>
