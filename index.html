@@ -1,94 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Virtual Labs - PD Source Localisation</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partial Discharge Source Localisation</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-<div class="logo">🧪 <b>Virtual Labs</b> <span>An MoE Govt of India Initiative</span></div>
-</header>
-<div class="orange-bar"></div>
-<div class="breadcrumb">Electrical Engineering > High Voltage Lab > Experiments</div>
+
+<div class="header">
+    <div class="logo">
+        <span style="font-size:28px;">🔬</span>
+        <div>
+            <div>Virtual Labs</div>
+            <div style="font-size:11px; color:#666;">College Mini Project</div>
+        </div>
+    </div>
+</div>
+
+<div class="breadcrumb">
+    Electrical Engineering > Power Systems > Experiments
+</div>
+
 <div class="container">
-<nav class="sidebar">
-<a class="active" onclick="show('aim',this)">Aim</a>
-<a onclick="show('theory',this)">Theory</a>
-<a onclick="show('pretest',this)">Pretest</a>
-<a onclick="show('procedure',this)">Procedure</a>
-<a onclick="show('simulation',this)">Simulation</a>
-<a onclick="show('posttest',this)">Posttest</a>
-<a onclick="show('ref',this)">References</a>
-<a onclick="show('feedback',this)">Feedback</a>
-</nav>
-<main class="content">
-<h2>Partial Discharge Source Localisation inside Power Transformer</h2>
-<hr>
+    <div class="sidebar">
+        <a href="index.html" class="active">Aim</a>
+        <a href="theory.html">Theory</a>
+        <a href="pretest.html">Pretest</a>
+        <a href="procedure.html">Procedure</a>
+        <a href="simulation.html">Simulation</a>
+        <a href="posttest.html">Posttest</a>
+        <a href="references.html">References</a>
+        <a href="feedback.html">Feedback</a>
+    </div>
 
-<div id="aim" class="sec">
-<h3>Aim</h3>
-<p>To localise the Partial Discharge (PD) source inside a power transformer using Time Difference of Arrival (TDOA) method with 4 acoustic sensors.</p>
+    <div class="content">
+        <h1>Partial Discharge Source Localisation Inside a Virtual Power Transformer</h1>
+        <hr style="margin: 15px 0; border: none; border-top: 1px solid #ddd;">
+        
+        <h2>Aim</h2>
+        <p>To develop a 3D virtual power transformer model and demonstrate the concept of Partial Discharge (PD) source localisation using interactive simulation.</p>
+
+        <h2>Objectives</h2>
+        <ul>
+            <li>To understand the phenomenon of Partial Discharge in power transformers.</li>
+            <li>To visualize the internal structure of a power transformer in 3D.</li>
+            <li>To demonstrate possible locations of Partial Discharge inside the transformer.</li>
+            <li>To understand the importance of early fault detection and localisation.</li>
+            <li>To provide an educational tool for studying transformer insulation diagnostics.</li>
+        </ul>
+    </div>
 </div>
 
-<div id="theory" class="sec" style="display:none">
-<h3>Theory</h3>
-<p>Partial Discharge (PD) is a localized breakdown in insulation. In oil-filled transformer, PD generates acoustic wave which travels at ~1400 m/s.</p>
-<p><b>TDOA Principle:</b> If PD occurs at (x,y), sensor i receives at time t_i = distance_i / v. By measuring Δt = t_i - t_ref, we can estimate hyperbolas and their intersection gives PD location.</p>
-<p>We use 4 sensors S1(0,0), S2(100,0), S3(100,60), S4(0,60) in cm.</p>
-</div>
-
-<div id="pretest" class="sec" style="display:none">
-<h3>Pretest</h3>
-<p>1. Speed of acoustic wave in transformer oil is approx?</p>
-<button onclick="alert('Correct! 1400 m/s')">a) 1400 m/s</button>
-<button onclick="alert('Wrong, try again')">b) 340 m/s</button>
-<p>2. Minimum sensors needed for 2D TDOA?</p>
-<button onclick="alert('Wrong')">a) 2</button>
-<button onclick="alert('Correct! 3+ needed, we use 4')">b) 3 or more</button>
-</div>
-
-<div id="procedure" class="sec" style="display:none">
-<h3>Procedure</h3>
-<ol>
-<li>Click on Simulation tab.</li>
-<li>Click "Generate PD Event" - a hidden PD source will be created.</li>
-<li>Observe arrival times T1-T4.</li>
-<li>Click on canvas to guess PD location.</li>
-<li>Click "Check Error" to see localisation error.</li>
-</ol>
-</div>
-
-<div id="simulation" class="sec" style="display:none">
-<h3>Simulation</h3>
-<canvas id="cv" width="600" height="360" style="border:1px solid #333; background:#f9f9f9"></canvas><br><br>
-<button class="btn" onclick="genPD()">Generate PD Event</button>
-<button class="btn" onclick="checkErr()">Check Error</button>
-<p id="tinfo"></p>
-<p id="einfo"></p>
-<p><i>Instruction: PD generate karne ke baad canvas pe click karke apna guess lagao (red dot). Phir Check Error dabao.</i></p>
-</div>
-
-<div id="posttest" class="sec" style="display:none">
-<h3>Posttest</h3>
-<p>1. TDOA stands for?</p>
-<button onclick="alert('Correct!')">a) Time Difference of Arrival</button>
-<button onclick="alert('Wrong')">b) Time Delay of Amplitude</button>
-</div>
-
-<div id="ref" class="sec" style="display:none">
-<h3>References</h3>
-<p>1. IEEE Std C57.127 - Acoustic PD detection<br>2. Virtual Labs, IIT Bombay</p>
-</div>
-
-<div id="feedback" class="sec" style="display:none">
-<h3>Feedback</h3>
-<p>Thank you for performing the experiment!</p>
-</div>
-
-</main>
-</div>
-<script src="script.js"></script>
 </body>
 </html>
