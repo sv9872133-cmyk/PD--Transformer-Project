@@ -1,17 +1,149 @@
-<!DOCTYPE html><html><head><title>Theory</title><link rel="stylesheet" href="style.css"></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theory</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.theory-content h2{color:#0a6eb5;font-size:28px}
+.theory-content h3{font-size:22px;color:#0a6eb5;margin-top:30px;border-bottom:2px solid #f47920;padding-bottom:5px}
+.theory-content h4{font-size:19px;color:#222;margin-top:20px}
+.theory-content p, .theory-content li{font-size:17px;line-height:1.85;color:#333;text-align:justify}
+.theory-content ul, .theory-content ol{padding-left:22px}
+.formula{background:#f2f8ff;border-left:5px solid #0a6eb5;padding:14px;margin:15px 0;font-size:18px;font-weight:bold;text-align:center}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:16px}
+th,td{border:1px solid #ccc;padding:10px;text-align:left}
+th{background:#0a6eb5;color:#fff}
+.box{background:#fff8e1;border:1px solid #ffcc02;padding:12px;border-radius:6px;margin:15px 0}
+</style>
+</head>
 <body>
 <header><div class="logo">🧪 <b>Virtual Labs</b> <span>An MoE Govt of India Initiative</span></div></header>
-<div class="orange-bar"></div><div class="breadcrumb">Electrical Engineering > High Voltage Lab</div>
+<div class="orange-bar"></div>
+<div class="breadcrumb">Electrical Engineering > High Voltage Lab > Experiments</div>
 <div class="container">
 <nav class="sidebar">
 <a href="index.html">Aim</a><a class="active" href="theory.html">Theory</a><a href="pretest.html">Pretest</a>
 <a href="procedure.html">Procedure</a><a href="simulation.html">Simulation</a>
 <a href="posttest.html">Posttest</a><a href="references.html">References</a><a href="feedback.html">Feedback</a>
 </nav>
-<main class="content">
-<h2>Partial Discharge Source Localisation</h2><hr>
-<h3>Theory</h3>
-<p>Partial Discharge (PD) insulation me hone wala chhota sa breakdown hai. Oil-filled transformer me PD se acoustic wave nikalti hai jo <b>1400 m/s</b> se travel karti hai.</p>
-<p><b>TDOA Formula:</b> Distance = Speed x Time Difference</p>
-<p>4 sensors alag-alag time pe signal receive karte hai. Is time difference se hum hyperbola banate hai, jiska intersection hi PD location hai.</p>
-</main></div></body></html>
+
+<main class="content theory-content">
+<h2>Partial Discharge Source Localisation inside Power Transformer</h2><hr>
+
+<h3>1. Introduction to Power Transformer</h3>
+<p>A power transformer is one of the most important and expensive equipment in a power system. It transfers electrical energy from one voltage level to another voltage level by electromagnetic induction, without changing the frequency. A transformer mainly consists of a core, windings, insulation system, tank, bushings, tap changer and cooling system.</p>
+<p>The life of a transformer mainly depends on the condition of its insulation system. If insulation fails, the whole transformer fails. Therefore, continuous monitoring of insulation health is very essential. Partial Discharge (PD) is the most important early warning signal of insulation failure.</p>
+
+<h3>2. What is Partial Discharge?</h3>
+<p>Partial Discharge is a localised electrical discharge that only partially bridges the insulation between conductors. It does not cause complete breakdown immediately, but it occurs repeatedly and slowly damages the insulation.</p>
+<p>According to IEC 60270, "Partial discharge is a localised electrical discharge that only partially bridges the insulation between conductors and which may or may not occur adjacent to a conductor."</p>
+<p><b>Simple Example:</b> If there is a small air bubble (void) inside the solid insulation, the electric field inside that bubble becomes very high. When voltage increases, the bubble breaks down first, even though the surrounding solid insulation is still healthy. This small spark inside the bubble is called Partial Discharge.</p>
+
+<h3>3. Causes of Partial Discharge</h3>
+<ul>
+<li><b>Voids / Air Bubbles:</b> Small air gaps left during manufacturing of insulation.</li>
+<li><b>Cracks:</b> Cracks developed due to ageing, heating, vibration or mechanical stress.</li>
+<li><b>Impurities:</b> Dust, moisture, metallic particles in oil or paper insulation.</li>
+<li><b>Sharp Edges:</b> Sharp metallic points create very high electric field concentration.</li>
+<li><b>Moisture in Oil:</b> Moisture reduces dielectric strength of oil and paper.</li>
+<li><b>Overvoltage / Switching Surge / Lightning:</b> Sudden high voltage stresses insulation.</li>
+<li><b>Ageing:</b> Long-term thermal and electrical ageing weakens insulation.</li>
+</ul>
+
+<h3>4. Types of Partial Discharge</h3>
+<table>
+<tr><th>Type</th><th>Where it Occurs</th><th>Example</th></tr>
+<tr><td><b>1. Internal PD</b></td><td>Inside solid insulation</td><td>Void inside epoxy, cavity in cable</td></tr>
+<tr><td><b>2. Surface PD</b></td><td>On surface of insulation</td><td>Tracking on bushing surface, dirty insulator</td></tr>
+<tr><td><b>3. Corona PD</b></td><td>In air around sharp conductor</td><td>High voltage transmission line, sharp point</td></tr>
+<tr><td><b>4. Treeing PD</b></td><td>Tree-like channels in insulation</td><td>Electrical tree growth in XLPE cable</td></tr>
+</table>
+
+<h3>5. Effects of Partial Discharge</h3>
+<p>If PD is ignored, it causes serious damage:</p>
+<ol>
+<li><b>Chemical Damage:</b> PD produces ozone, nitrogen oxides and acids which attack insulation.</li>
+<li><b>Thermal Damage:</b> Repeated tiny sparks produce heat and carbonise the insulation.</li>
+<li><b>Mechanical Damage:</b> Bombardment of electrons and ions erodes the void walls.</li>
+<li><b>Growth of Electrical Tree:</b> Small discharge channels grow like a tree and finally bridge the whole insulation.</li>
+<li><b>Complete Breakdown:</b> Finally insulation fails, resulting in short circuit, fire or explosion of transformer.</li>
+</ol>
+<div class="box"><b>Important:</b> PD is like cancer of transformer. Early detection can save a transformer worth crores of rupees.</div>
+
+<h3>6. Detection Methods of PD</h3>
+<p>There are mainly 4 methods to detect PD:</p>
+<h4>6.1 Electrical Method (IEC 60270)</h4>
+<p>PD produces a small current pulse. This pulse is measured using a coupling capacitor and measuring impedance. It gives apparent charge in pico-Coulomb (pC). It is very sensitive but affected by external noise.</p>
+<h4>6.2 Acoustic Emission Method (Used in this Experiment)</h4>
+<p>PD produces a sound wave (acoustic wave) which travels through oil. Acoustic sensors mounted on tank wall detect this sound. This method is free from electrical noise and can locate the PD source. This is the method used in our simulation.</p>
+<h4>6.3 UHF Method</h4>
+<p>PD also radiates electromagnetic waves in UHF range (300 MHz - 3 GHz). UHF sensors inside tank detect it. Very fast and sensitive.</p>
+<h4>6.4 Chemical Method - DGA (Dissolved Gas Analysis)</h4>
+<p>PD decomposes oil and produces gases like Hydrogen (H2), Methane (CH4), Acetylene (C2H2). By analysing these gases in oil, we can know if PD is happening inside. But DGA cannot give exact location.</p>
+
+<h3>7. Acoustic Emission Method in Detail</h3>
+<p>When PD occurs, a pressure wave is generated at the PD site. This wave propagates in all directions through transformer oil, paper, winding and tank. The wave velocity depends on medium:</p>
+<table>
+<tr><th>Medium</th><th>Acoustic Velocity</th></tr>
+<tr><td>Transformer Oil</td><td>~ 1400 m/s</td></tr>
+<tr><td>Air</td><td>~ 340 m/s</td></tr>
+<tr><td>Steel Tank</td><td>~ 5000 m/s</td></tr>
+<tr><td>Pressboard / Paper</td><td>~ 2000 m/s</td></tr>
+</table>
+<p>Acoustic sensors (Piezoelectric Transducers) convert this pressure wave into electrical signal. By comparing arrival times at different sensors, we can find the location.</p>
+
+<h3>8. TDOA Principle - Time Difference of Arrival</h3>
+<p>Suppose PD occurs at point P (x, y, z) and sensors are at S1, S2, S3, S4. The distance from PD to sensor i is Di. The wave travels with velocity v = 1400 m/s. Arrival time at sensor i is:</p>
+<div class="formula">Ti = Di / v</div>
+<p>The sensor nearest to PD will get signal first. The time difference between sensor 1 and sensor 2 is:</p>
+<div class="formula">ΔT12 = T1 - T2 = (D1 - D2) / v</div>
+<p>Similarly we get ΔT13 and ΔT14. From these differences we can calculate distance differences:</p>
+<div class="formula">D1 - D2 = v × ΔT12 &nbsp; , &nbsp; D1 - D3 = v × ΔT13 &nbsp; , &nbsp; D1 - D4 = v × ΔT14</div>
+<p>Each equation represents a hyperboloid in 3D space. The intersection of all three hyperboloids is the PD location (x, y, z).</p>
+
+<h3>9. Why Minimum 4 Sensors are Required?</h3>
+<p>In 3D space we have 3 unknowns: X, Y and Z coordinates of PD source. To solve 3 unknowns we need at least 3 independent equations. With 4 sensors we get 3 time differences (T1-T2, T1-T3, T1-T4), hence 3 equations. That is why minimum 4 sensors are required for 3D localisation. In our simulation, 4 sensors are placed at 4 corners of the transformer tank.</p>
+
+<h3>10. Solved Example</h3>
+<p>Suppose PD occurs and sensor S1 receives signal in 0.5 ms, S2 in 0.8 ms. Time difference = 0.3 ms = 0.0003 sec.<br>
+Distance difference = 1400 × 0.0003 = 0.42 m.<br>
+This means PD is 0.42 m nearer to S1 than S2. Similarly using other sensors, we can find exact point.</p>
+
+<h3>11. Advantages of Acoustic Localisation</h3>
+<ul>
+<li>Non-invasive: No need to open or shut down transformer.</li>
+<li>Free from electrical noise.</li>
+<li>Gives exact 3D location of fault.</li>
+<li>Only faulty part needs repair, saving time and money.</li>
+<li>Can be used for online continuous monitoring.</li>
+</ul>
+
+<h3>12. Limitations / Errors</h3>
+<ul>
+<li>Wave reflects from tank walls and windings, creating echo.</li>
+<li>Velocity is not exactly same in oil, paper and steel - it changes.</li>
+<li>Sensor position must be measured very accurately, small error gives large location error.</li>
+<li>External vibration and noise can affect measurement.</li>
+<li>Multiple PD sources at same time make calculation complex.</li>
+</ul>
+
+<h3>13. Applications</h3>
+<p>This technique is used in Power Transformers, GIS (Gas Insulated Substations), High Voltage Cables, Generators, Motors and Switchgear for condition monitoring and predictive maintenance.</p>
+
+<h3>14. Colour Code in Simulation</h3>
+<ul>
+<li><b>🔴 Red Sphere:</b> Partial Discharge Source</li>
+<li><b>🟡 Yellow Cylinders:</b> Transformer Windings (3-phase)</li>
+<li><b>🟢 Green Spheres:</b> Acoustic Sensors (4 Nos.)</li>
+<li><b>🔵 Blue Transparent Box:</b> Transformer Oil / Tank</li>
+</ul>
+
+<h3>15. Conclusion</h3>
+<p>Partial Discharge localisation by acoustic TDOA method is a powerful tool for early fault detection in power transformers. By measuring small time differences of a few microseconds, we can locate a fault hidden deep inside a transformer with an accuracy of a few centimetres. This prevents sudden failure, increases life of transformer and ensures reliable power supply.</p>
+
+</main>
+</div>
+</body>
+</html>
