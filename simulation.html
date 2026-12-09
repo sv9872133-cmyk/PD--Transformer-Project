@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulation - PD Source Localisation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+    <div class="logo">
+        <span style="font-size:28px;">🔬</span>
+        <div>
+            <div>Virtual Labs</div>
+            <div style="font-size:11px; color:#666;">College Mini Project</div>
+        </div>
+    </div>
+</div>
+
+<div class="breadcrumb">
+    Electrical Engineering > Power Systems > Experiments
+</div>
+
+<div class="container">
+    <div class="sidebar">
+        <a href="index.html">Aim</a>
+        <a href="theory.html">Theory</a>
+        <a href="pretest.html">Pretest</a>
+        <a href="procedure.html">Procedure</a>
+        <a href="simulation.html" class="active">Simulation</a>
+        <a href="posttest.html">Posttest</a>
+        <a href="references.html">References</a>
+        <a href="feedback.html">Feedback</a>
+    </div>
+
+    <div class="content">
+        <h1>Simulation</h1>
+        <p>3D Virtual Power Transformer - Partial Discharge Source Localisation</p>
+
+        <div class="sim-container">
+            <div id="scene-container"></div>
+
+            <div class="controls-panel">
+                <h3>PD Source Control</h3>
+
+                <label>X Position: <span id="xValue">0</span></label>
+                <input type="range" id="xPos" min="-3" max="3" step="0.1" value="0">
+
+                <label>Y Position: <span id="yValue">0</span></label>
+                <input type="range" id="yPos" min="-2" max="2" step="0.1" value="0">
+
+                <label>Z Position: <span id="zValue">0</span></label>
+                <input type="range" id="zPos" min="-1.5" max="1.5" step="0.1" value="0">
+
+                <button id="randomBtn">Random PD Location</button>
+                <button id="detectBtn">Simulate PD Detection</button>
+
+                <div style="margin-top:20px;">
+                    <h4>Simulation Status</h4>
+                    <p id="status">Waiting for simulation...</p>
+                    <p id="coordinates">PD Coordinates: (0, 0, 0)</p>
+                </div>
+
+                <div class="legend">
+                    <p>🔴 Red: PD Source</p>
+                    <p>🟡 Yellow: Transformer Windings</p>
+                    <p>🟢 Green: Acoustic Sensors</p>
+                    <p>🔵 Blue: Transformer Oil</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
