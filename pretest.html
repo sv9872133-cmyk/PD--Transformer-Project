@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><title>Pretest</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo">🧪 <b>Virtual Labs</b> <span>An MoE Govt of India Initiative</span></div></header>
+<div class="orange-bar"></div>
+<div class="breadcrumb">Electrical Engineering > High Voltage Lab > Experiments</div>
+<div class="container">
+<nav class="sidebar">
+<a href="index.html">Aim</a><a href="theory.html">Theory</a>
+<a class="active" href="pretest.html">Pretest</a>
+<a href="procedure.html">Procedure</a><a href="simulation.html">Simulation</a>
+<a href="posttest.html">Posttest</a><a href="references.html">References</a><a href="feedback.html">Feedback</a>
+</nav>
+<main class="content">
+<h2>Partial Discharge Source Localisation</h2><hr>
+<h3>Pretest</h3>
+<p><b>Q1. Transformer oil me acoustic wave ki speed kitni hai?</b></p>
+<button onclick="check(this,true)">a) 1400 m/s</button>
+<button onclick="check(this,false)">b) 340 m/s</button>
+<button onclick="check(this,false)">c) 3000 m/s</button>
+<p><b>Q2. 2D localisation ke liye minimum kitne sensors chahiye?</b></p>
+<button onclick="check(this,false)">a) 2</button>
+<button onclick="check(this,true)">b) 3 or more</button>
+<p id="res"></p>
+<script>function check(b,ok){document.getElementById('res').innerHTML=ok?'✅ Correct!':'❌ Wrong, phir try karo';}</script>
+</main></div></body></html>
