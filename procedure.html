@@ -1,64 +1,318 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Procedure - PD Source Localisation</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PD Source Localization - Procedure</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #263445;
+}
+
+header {
+    background: linear-gradient(120deg, #102b50, #1676a5);
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #dceeff;
+}
+
+.container {
+    display: flex;
+    min-height: 85vh;
+}
+
+.sidebar {
+    width: 230px;
+    background: #ffffff;
+    padding: 25px 15px;
+    box-shadow: 2px 0 10px #00000010;
+}
+
+.sidebar h3 {
+    margin: 0 10px 20px;
+    color: #1676a5;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: #334155;
+    padding: 13px;
+    margin: 6px 0;
+    border-radius: 7px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #e0f2fe;
+    color: #0874ad;
+    font-weight: bold;
+}
+
+main {
+    flex: 1;
+    padding: 35px;
+    max-width: 1100px;
+}
+
+.heading {
+    font-size: 30px;
+    color: #123b63;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 15px #0000000c;
+}
+
+.card h2 {
+    color: #126b9b;
+    margin-bottom: 18px;
+}
+
+.step {
+    display: flex;
+    gap: 15px;
+    margin: 17px 0;
+    align-items: flex-start;
+    line-height: 1.6;
+}
+
+.number {
+    min-width: 34px;
+    height: 34px;
+    background: #1676a5;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.legend {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.legend-item {
+    padding: 15px;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+.dot {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.red { background: red; }
+.yellow { background: orange; }
+.green { background: #16a34a; }
+.blue { background: #168bd2; }
+
+.result {
+    background: #e0f2fe;
+    border-left: 5px solid #0284c7;
+    padding: 20px;
+    line-height: 1.7;
+    border-radius: 7px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #102b50;
+    color: white;
+}
+
+@media(max-width: 700px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    .legend {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
 </head>
+
 <body>
 
-<div class="header">
-    <div class="logo">
-        <span style="font-size:28px;">🔬</span>
-        <div>
-            <div>Virtual Labs</div>
-            <div style="font-size:11px; color:#666;">College Mini Project</div>
-        </div>
-    </div>
-</div>
-
-<div class="breadcrumb">
-    Electrical Engineering > Power Systems > Experiments
-</div>
+<header>
+    <h1>Partial Discharge Source Localization</h1>
+    <p>Virtual Power Transformer Simulation Laboratory</p>
+</header>
 
 <div class="container">
-    <div class="sidebar">
-        <a href="index.html">Aim</a>
-        <a href="theory.html">Theory</a>
-        <a href="pretest.html">Pretest</a>
-        <a href="procedure.html" class="active">Procedure</a>
-        <a href="simulation.html">Simulation</a>
-        <a href="posttest.html">Posttest</a>
-        <a href="references.html">References</a>
-        <a href="feedback.html">Feedback</a>
+
+<nav class="sidebar">
+    <h3>Experiments</h3>
+    <a href="aim.html">Aim</a>
+    <a href="theory.html">Theory</a>
+    <a href="pretest.html">Pretest</a>
+    <a href="procedure.html" class="active">Procedure</a>
+    <a href="simulation.html">Simulation</a>
+    <a href="posttest.html">Posttest</a>
+    <a href="references.html">References</a>
+    <a href="feedback.html">Feedback</a>
+</nav>
+
+<main>
+
+<h1 class="heading">Experimental Procedure</h1>
+<p class="subtitle">
+    Step-by-step instructions for operating the 3D PD localization simulator.
+</p>
+
+<section class="card">
+    <h2>How to Perform the Simulation</h2>
+
+    <div class="step">
+        <span class="number">1</span>
+        <p>Open the Simulation tab from the navigation menu.</p>
     </div>
 
-    <div class="content">
-        <h1>Procedure</h1>
-        <hr style="margin: 15px 0; border: none; border-top: 1px solid #ddd;">
-
-        <h2>How to use the Simulation</h2>
-        <ol>
-            <li>Go to the <strong>Simulation</strong> tab.</li>
-            <li>You will see a 3D model of the Power Transformer.</li>
-            <li>Use mouse to rotate, zoom and pan the 3D model (Orbit Controls).</li>
-            <li>Use the sliders on the right side to change the X, Y and Z position of the Partial Discharge source (Red sphere).</li>
-            <li>Click on <strong>"Random PD Location"</strong> to place the PD source at a random position.</li>
-            <li>Click on <strong>"Simulate PD Detection"</strong> to simulate the detection process.</li>
-            <li>Observe the coordinates of the PD source displayed below.</li>
-            <li>Understand how different locations of PD can be visualized inside the transformer.</li>
-        </ol>
-
-        <h2>Color Legend</h2>
-        <ul>
-            <li>🔴 <strong>Red</strong> → Partial Discharge Source</li>
-            <li>🟡 <strong>Yellow / Orange</strong> → Transformer Windings</li>
-            <li>🟢 <strong>Green</strong> → Acoustic Sensors (conceptual)</li>
-            <li>🔵 <strong>Blue</strong> → Transformer Oil</li>
-        </ul>
+    <div class="step">
+        <span class="number">2</span>
+        <p>Observe the 3D virtual power transformer model displayed on the screen.</p>
     </div>
+
+    <div class="step">
+        <span class="number">3</span>
+        <p>Identify the transformer tank, windings, oil region and partial discharge source.</p>
+    </div>
+
+    <div class="step">
+        <span class="number">4</span>
+        <p>Use the mouse to rotate, zoom and pan the 3D transformer model for better visualization.</p>
+    </div>
+
+    <div class="step">
+        <span class="number">5</span>
+        <p>Adjust the X, Y and Z sliders to change the position of the red Partial Discharge source.</p>
+    </div>
+
+    <div class="step">
+        <span class="number">6</span>
+        <p>Observe how the red PD source moves inside the transformer when the coordinates change.</p>
+    </div>
+
+    <div class="step">
+        <span class="number">7</span>
+        <p>Click the Random PD Location button to generate a different source position.</p>
+    </div>
+
+    <div class="step">
+        <span class="number">8</span>
+        <p>Click Simulate PD Detection to start the conceptual detection and localization process.</p>
+    </div>
+
+    <div class="step">
+        <span class="number">9</span>
+        <p>Observe the detection status and the estimated PD source coordinates displayed by the simulator.</p>
+    </div>
+
+    <div class="step">
+        <span class="number">10</span>
+        <p>Compare the source position with the estimated position and repeat the experiment with different locations.</p>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Color Legend</h2>
+
+    <div class="legend">
+        <div class="legend-item">
+            <span class="dot red"></span>
+            <b>Red:</b> Partial Discharge Source
+        </div>
+
+        <div class="legend-item">
+            <span class="dot yellow"></span>
+            <b>Yellow / Orange:</b> Transformer Windings
+        </div>
+
+        <div class="legend-item">
+            <span class="dot green"></span>
+            <b>Green:</b> Acoustic Sensors (Conceptual)
+        </div>
+
+        <div class="legend-item">
+            <span class="dot blue"></span>
+            <b>Blue:</b> Transformer Oil
+        </div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Observation</h2>
+    <p>
+        Different positions of the PD source can be visualized
+        by changing the X, Y and Z coordinates. The simulator
+        displays the source location and the conceptual detection
+        result.
+    </p>
+</section>
+
+<section class="card">
+    <h2>Result</h2>
+    <div class="result">
+        The 3D simulation successfully demonstrates the
+        visualization of Partial Discharge source positions
+        inside a virtual power transformer. It helps users
+        understand the basic concept of PD detection and
+        source localization.
+    </div>
+</section>
+
+</main>
 </div>
+
+<footer>
+    Partial Discharge Source Localization |
+    Virtual Power Transformer Project
+</footer>
 
 </body>
 </html>
