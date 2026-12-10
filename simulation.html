@@ -1,34 +1,193 @@
 <!DOCTYPE html>
-<html><head><title>Simulation</title><link rel="stylesheet" href="style.css"></head>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PD Transformer 3D Simulation</title>
+<style>
+:root{color-scheme:dark;--bg:#071321;--panel:#10243a;--line:#29445c;--cyan:#49c9ef;--green:#42d6a0;--red:#ff6377}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#183955,#071321 65%);color:#eaf4ff;font:14px Arial,sans-serif}
+header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:20px;margin:0}header small{color:#8da9c1;letter-spacing:1.4px}
+main{max-width:1500px;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px}
+.panel{background:#0d2033eF;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.scene-head,.panel-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.scene-head b,.panel-head b{font-size:14px}.pill{font-size:10px;padding:6px 9px;border-radius:20px;background:#123a35;color:#8ae8c5}
+#view{height:min(68vh,650px);min-height:420px;position:relative}#view canvas{display:block}
+.hint{position:absolute;bottom:12px;left:14px;color:#a9c3d8;background:#071a2bcc;padding:8px 10px;border-radius:7px;font-size:11px;pointer-events:none}
+aside{display:flex;flex-direction:column;gap:14px}.controls{padding:14px 16px}
+label{display:flex;justify-content:space-between;margin:14px 0 7px;color:#c5d9e8;font-size:12px}output{color:var(--cyan);font-weight:bold}
+input[type=range]{width:100%;accent-color:#27b8df}
+button{border:0;border-radius:7px;padding:10px 12px;background:#167eaf;color:white;font-weight:bold;cursor:pointer;margin:4px 3px 4px 0}
+button.secondary{background:#1a3a54;color:#d8edfa}button:hover{filter:brightness(1.15)}
+.toggle{display:flex;justify-content:space-between;align-items:center;margin:13px 0;color:#c5d9e8;font-size:12px}
+.result{padding:14px 16px}.status{padding:9px;background:#132f40;border-radius:7px;color:#b9d7e6;font-size:12px;margin-bottom:10px}
+.coords{font-size:12px;line-height:1.9;color:#a9c4d8}.coords strong{color:#eaf8ff}
+.sensor{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ffffff12;font-size:11px;color:#aac4d8}
+.sensor i{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:7px}
+.note{color:#829db3;font-size:10px;line-height:1.5;margin-top:12px}
+footer{grid-column:1/-1;color:#6f8da7;font-size:10px;padding:4px}
+@media(max-width:850px){main{grid-template-columns:1fr}#view{height:55vh;min-height:360px}footer{grid-column:auto}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
 <body>
-<header><div class="logo">🧪 <b>Virtual Labs</b> <span>An MoE Govt of India Initiative</span></div></header>
-<div class="orange-bar"></div>
-<div class="container">
-<nav class="sidebar">
-<a href="index.html">Aim</a><a href="theory.html">Theory</a><a href="pretest.html">Pretest</a>
-<a href="procedure.html">Procedure</a><a class="active" href="simulation.html">Simulation</a>
-<a href="posttest.html">Posttest</a><a href="references.html">References</a><a href="feedback.html">Feedback</a>
-</nav>
-<main class="content">
-<h2>Simulation</h2>
-<p>3D Virtual Power Transformer - Partial Discharge Source Localisation</p>
-<div style="display:flex;gap:20px;flex-wrap:wrap">
-<canvas id="canvas3d" width="600" height="400" style="border:1px solid #333;background:#0a2a4a"></canvas>
-<div style="width:280px">
-<h3>PD Source Control</h3>
-<p>X Position: <span id="xVal">0</span></p>
-<input type="range" id="xSlider" min="-1.5" max="1.5" step="0.1" value="0" style="width:100%">
-<p>Y Position: <span id="yVal">0</span></p>
-<input type="range" id="ySlider" min="-0.8" max="0.8" step="0.1" value="0" style="width:100%">
-<p>Z Position: <span id="zVal">0</span></p>
-<input type="range" id="zSlider" min="-1" max="1" step="0.1" value="0" style="width:100%"><br><br>
-<button class="btn" onclick="randomPD()">Random PD Location</button><br>
-<button class="btn" onclick="simulatePD()">Simulate PD Detection</button>
-<h4>Simulation Status</h4><p id="status">Waiting for simulation...</p>
-<p>PD Coordinates: <span id="coords">(0, 0, 0)</span></p>
-<p>🔴 Red: PD Source<br>🟡 Yellow: Transformer Windings<br>🟢 Green: Acoustic Sensors<br>🔵 Blue: Transformer Oil</p>
-</div></div>
-</main></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="script.js"></script>
-</body></html>
+<header><div><small>ENGINEERING DIGITAL TWIN</small><h1>Partial Discharge — Power Transformer</h1></div><span class="pill">● SIMULATION READY</span></header>
+<main>
+<section class="panel">
+ <div class="scene-head"><b>Interactive 3D transformer cutaway</b><span class="pill">DRAG TO ROTATE · SCROLL TO ZOOM</span></div>
+ <div id="view"><div class="hint">Red marker = virtual PD source · Green markers = acoustic sensors</div></div>
+</section>
+<aside>
+ <section class="panel">
+  <div class="panel-head"><b>PD source controls</b><span class="pill">VIRTUAL SOURCE</span></div>
+  <div class="controls">
+   <label for="x">X position <output id="xv">0.0</output></label><input id="x" type="range" min="-1.5" max="1.5" step=".1" value="0">
+   <label for="y">Y position <output id="yv">0.0</output></label><input id="y" type="range" min="-1.1" max="1.1" step=".1" value="0">
+   <label for="z">Z position <output id="zv">0.0</output></label><input id="z" type="range" min="-.8" max=".8" step=".1" value="0">
+   <button id="random">Random source</button><button id="detect">Run localization</button>
+   <button class="secondary" id="reset">Reset view</button><button class="secondary" id="rotate">Auto rotate: off</button>
+   <div class="toggle"><span>Transparent tank</span><input id="tank" type="checkbox" checked></div>
+   <div class="toggle"><span>Component labels</span><input id="labels" type="checkbox" checked></div>
+   <div class="toggle"><span>Exploded view</span><input id="explode" type="checkbox"></div>
+   <div class="toggle"><span>PD pulse / wave animation</span><input id="pulse" type="checkbox" checked></div>
+  </div>
+ </section>
+ <section class="panel">
+  <div class="panel-head"><b>Detection report</b><span class="pill" id="report">WAITING</span></div>
+  <div class="result">
+   <div class="status" id="status">Waiting for simulation input.</div>
+   <div class="coords">Actual source: <strong id="actual">(0.0, 0.0, 0.0)</strong><br>Estimated source: <strong id="estimated">—</strong></div>
+   <div id="sensors">
+    <div class="sensor"><span><i></i>Sensor S1</span><span>Waiting</span></div>
+    <div class="sensor"><span><i></i>Sensor S2</span><span>Waiting</span></div>
+    <div class="sensor"><span><i></i>Sensor S3</span><span>Waiting</span></div>
+    <div class="sensor"><span><i></i>Sensor S4</span><span>Waiting</span></div>
+   </div>
+   <p class="note">Educational model: travel times and localization are synthetic estimates. This is not a physical diagnostic tool.</p>
+  </div>
+ </section>
+</aside>
+<footer>PD SOURCE LOCALIZATION · 3D EDUCATIONAL SIMULATION · Three.js</footer>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+const host=document.getElementById('view');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x091b2b);
+const camera=new THREE.PerspectiveCamera(45,host.clientWidth/host.clientHeight,.1,100);
+camera.position.set(6,4.5,7);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(host.clientWidth,host.clientHeight);renderer.shadowMap.enabled=true;
+renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
+const orbit=new OrbitControls(camera,renderer.domElement);orbit.enableDamping=true;orbit.target.set(0,0,0);
+scene.add(new THREE.HemisphereLight(0xbfe7ff,0x182638,2));
+const key=new THREE.DirectionalLight(0xffffff,2.5);key.position.set(5,8,6);scene.add(key);
+const rim=new THREE.PointLight(0x39bde9,35,15);rim.position.set(-4,2,3);scene.add(rim);
+const mat=(color,metalness=0,roughness=.5,transparent=false,opacity=1)=>new THREE.MeshStandardMaterial({color,metalness,roughness,transparent,opacity,side:transparent?THREE.DoubleSide:THREE.FrontSide});
+const steel=mat(0x8498a8,.85,.3),copper=mat(0xd78336,.75,.28),dark=mat(0x253a4a,.6,.4),oil=mat(0x1c83b8,.2,.25,true,.12),tankMat=mat(0x75bce0,.55,.2,true,.13),green=mat(0x42e3a5,.2,.2),red=mat(0xff344f,.1,.2);
+const group=new THREE.Group();scene.add(group);
+const labels=[];
+function box(parent,w,h,d,material,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function label(text,pos){const c=document.createElement('canvas');c.width=512;c.height=96;const ctx=c.getContext('2d');ctx.fillStyle='rgba(5,20,34,.85)';ctx.fillRect(0,0,512,96);ctx.fillStyle='#dff5ff';ctx.font='bold 38px Arial';ctx.fillText(text,18,62);const tex=new THREE.CanvasTexture(c);const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));sprite.scale.set(1.45,.28,1);sprite.position.copy(pos);group.add(sprite);labels.push(sprite);return sprite}
+const tank= new THREE.Group();group.add(tank);
+// Tank base and frame
+box(tank,4.4,.18,2.8,dark,0,-1.38,0);
+box(tank,4.4,.18,2.8,dark,0,1.38,0);
+for(const x of [-2.1,2.1])for(const z of [-1.3,1.3])box(tank,.12,2.7,.12,steel,x,0,z);
+const oilVolume=box(tank,4.08,2.55,2.48,oil,0,0,0);
+// magnetic core: three vertical limbs and top/bottom yokes
+const core=new THREE.Group();group.add(core);
+for(const x of [-1.25,0,1.25])box(core,.32,2.25,.34,steel,x,0,0);
+box(core,3.05,.32,.34,steel,0,1.12,0);box(core,3.05,.32,.34,steel,0,-1.12,0);
+label('LAMINATED STEEL CORE',new THREE.Vector3(0,1.62,.25));
+// coils around each limb
+const coils=new THREE.Group();group.add(coils);
+for(const x of [-1.25,0,1.25]){
+ for(let layer=0;layer<2;layer++){
+  const radius=layer===0?.43:.58;const turns=12;
+  for(let i=0;i<turns;i++){
+   const y=-.88+i*(1.76/(turns-1));
+   const tor=new THREE.Mesh(new THREE.TorusGeometry(radius,.045,8,40),copper);
+   tor.rotation.x=Math.PI/2;tor.position.set(x,y,0);coils.add(tor);
+  }
+ }
+}
+label('COPPER WINDINGS',new THREE.Vector3(0,-1.65,.4));
+// internal barrier plates
+const barriers=new THREE.Group();group.add(barriers);
+for(const x of [-.64,.64])box(barriers,.035,2.05,1.55,mat(0xd8e4e8,.1,.7,true,.22),x,0,0);
+label('INSULATION BARRIERS',new THREE.Vector3(0,-1.68,-.85));
+// tank side cooling fins
+const fins=new THREE.Group();group.add(fins);
+for(let i=0;i<13;i++){let x=-1.85+i*.308;box(fins,.09,2.25,.22,steel,x,0,1.48)}
+// tank panels as transparent outline-like sides
+const tankWalls=new THREE.Group();group.add(tankWalls);
+box(tankWalls,4.25,2.65,.045,tankMat,0,0,1.42);
+box(tankWalls,4.25,2.65,.045,tankMat,0,0,-1.42);
+box(tankWalls,.045,2.65,2.8,tankMat,2.17,0,0);
+box(tankWalls,.045,2.65,2.8,tankMat,-2.17,0,0);
+label('OIL-FILLED TANK',new THREE.Vector3(0,1.85,1.55));
+// top bushings
+const bushings=new THREE.Group();group.add(bushings);
+for(const x of [-1.25,0,1.25]){
+ const stem=new THREE.Mesh(new THREE.CylinderGeometry(.12,.15,.65,24),dark);stem.position.set(x,1.72,0);bushings.add(stem);
+ const cap=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.12,24),copper);cap.position.set(x,2.08,0);bushings.add(cap);
+}
+// sensor markers around tank
+const sensorPositions=[new THREE.Vector3(-1.85,.9,1.15),new THREE.Vector3(1.85,.9,1.15),new THREE.Vector3(-1.85,-.9,-1.15),new THREE.Vector3(1.85,-.9,-1.15)];
+const sensors=[];
+sensorPositions.forEach((p,i)=>{
+ const g=new THREE.Group();group.add(g);g.position.copy(p);
+ const base=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.12,24),dark);g.add(base);
+ const led=new THREE.Mesh(new THREE.SphereGeometry(.12,20,16),green);led.position.y=.13;g.add(led);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.2,.025,8,40),green);ring.rotation.x=Math.PI/2;ring.position.y=.13;g.add(ring);
+ label('S'+(i+1),p.clone().add(new THREE.Vector3(0,.35,0)));
+ sensors.push({group:g,led,ring});
+});
+// PD source and animated wave rings
+const source=new THREE.Group();group.add(source);
+const sourceBall=new THREE.Mesh(new THREE.SphereGeometry(.105,24,20),red);source.add(sourceBall);
+const glow=new THREE.PointLight(0xff264d,2,2.2);source.add(glow);
+const waveMat=new THREE.MeshBasicMaterial({color:0xff4564,transparent:true,opacity:.55,side:THREE.DoubleSide});
+const waves=[];
+for(let i=0;i<3;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(.2,.018,8,48),waveMat.clone());r.rotation.x=Math.PI/2;r.userData.phase=i/3;source.add(r);waves.push(r)}
+label('PD SOURCE',new THREE.Vector3(0,.25,.2));
+const grid=new THREE.GridHelper(10,20,0x2a536e,0x19364d);grid.position.y=-1.55;scene.add(grid);
+const axes=new THREE.AxesHelper(1.2);axes.position.set(-2.6,-1.45,-1.5);scene.add(axes);
+let autoRotate=false,elapsed=0;
+const sliders=['x','y','z'].map(id=>document.getElementById(id));
+function sourcePosition(){return new THREE.Vector3(...sliders.map(s=>Number(s.value)))}
+function updateSource(){const p=sourcePosition();source.position.copy(p);['x','y','z'].forEach((a,i)=>document.getElementById(a+'v').textContent=p.getComponent(i).toFixed(1));document.getElementById('actual').textContent=`(${p.x.toFixed(1)}, ${p.y.toFixed(1)}, ${p.z.toFixed(1)})`;document.getElementById('metricSource')?.remove?.()}
+sliders.forEach(s=>s.addEventListener('input',updateSource));updateSource();
+document.getElementById('random').onclick=()=>{sliders[0].value=(Math.random()*2.6-1.3).toFixed(1);sliders[1].value=(Math.random()*1.8-.9).toFixed(1);sliders[2].value=(Math.random()*1.3-.65).toFixed(1);updateSource();document.getElementById('status').textContent='Random virtual PD source position selected.';};
+document.getElementById('tank').onchange=e=>{tankWalls.visible=e.target.checked;oilVolume.visible=e.target.checked;};
+document.getElementById('labels').onchange=e=>labels.forEach(l=>l.visible=e.target.checked);
+document.getElementById('explode').onchange=e=>{const v=e.target.checked?1:0;core.position.y=v*.35;coils.position.y=v*.5;barriers.position.z=v*.35;bushings.position.y=v*.4;fins.position.x=v*.25;};
+document.getElementById('rotate').onclick=()=>{autoRotate=!autoRotate;document.getElementById('rotate').textContent='Auto rotate: '+(autoRotate?'on':'off');};
+document.getElementById('reset').onclick=()=>{camera.position.set(6,4.5,7);orbit.target.set(0,0,0);orbit.update();autoRotate=false;document.getElementById('rotate').textContent='Auto rotate: off';};
+document.getElementById('detect').onclick=()=>{
+ const p=sourcePosition(),speed=1.45;
+ const times=sensorPositions.map(s=>s.distanceTo(p)/speed);
+ const noisy=times.map(t=>t+(Math.random()-.5)*.0005);
+ // Grid-search least-squares using TDOA relative to sensor 1.
+ let best=null,bestErr=Infinity;
+ for(let x=-1.5;x<=1.501;x+=.1)for(let y=-1.1;y<=1.101;y+=.1)for(let z=-.8;z<=.801;z+=.1){
+  const q=new THREE.Vector3(x,y,z),d=sensorPositions.map(s=>s.distanceTo(q)/speed);
+  let err=0;for(let i=1;i<4;i++){const residual=(d[i]-d[0])-(noisy[i]-noisy[0]);err+=residual*residual}
+  if(err<bestErr){bestErr=err;best=q.clone()}
+ }
+ document.getElementById('estimated').textContent=`(${best.x.toFixed(1)}, ${best.y.toFixed(1)}, ${best.z.toFixed(1)})`;
+ document.getElementById('report').textContent='COMPLETE';
+ document.getElementById('status').textContent='Synthetic acoustic arrival times calculated; grid-search estimate generated.';
+ document.getElementById('sensors').innerHTML=times.map((t,i)=>`<div class="sensor"><span><i></i>Sensor S${i+1}</span><span>${(noisy[i]*1000).toFixed(2)} ms</span></div>`).join('');
+};
+function animate(){requestAnimationFrame(animate);const dt=.016;elapsed+=dt;if(autoRotate)group.rotation.y+=.0025;const pulse=document.getElementById('pulse').checked;waves.forEach(w=>{const t=(elapsed*.55+w.userData.phase)%1;w.scale.setScalar(pulse?.45+t*2.2:.001);w.material.opacity=pulse?(1-t)*.5:0});sourceBall.scale.setScalar(pulse?1+Math.sin(elapsed*5)*.12:1);sensors.forEach((s,i)=>{s.led.material.emissive=new THREE.Color(0x0b8059);s.ring.scale.setScalar(1+Math.sin(elapsed*3+i)*.06)});orbit.update();renderer.render(scene,camera)}
+animate();
+const resize=new ResizeObserver(()=>{camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight)});resize.observe(host);
+</script>
+</body>
+</html>
